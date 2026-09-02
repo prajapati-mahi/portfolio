@@ -2,9 +2,9 @@
 
 import React from "react";
 import { Project } from "@/types";
-import { Badge } from "@/components/ui/Badge";
 import { ExternalLink, ArrowUpRight } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/Icons";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import VisualCreditIQ from "./VisualCreditIQ";
 import VisualZeroTrace from "./VisualZeroTrace";
 import VisualSudoku from "./VisualSudoku";
@@ -19,14 +19,15 @@ interface ProjectCardProps {
 export function ProjectCard({ project, onOpenDetails }: ProjectCardProps) {
   const categoryColors: Record<string, string> = {
     Backend: "border-sky-500/30 text-sky-400 bg-sky-500/10",
-    "AI / ML": "border-indigo-500/30 text-indigo-400 bg-indigo-500/10",
-    "Full-Stack": "border-purple-500/30 text-purple-400 bg-purple-500/10",
+    "AI / ML": "border-cyan-500/30 text-cyan-400 bg-cyan-500/10",
+    "Full-Stack": "border-teal-500/30 text-teal-400 bg-teal-500/10",
     "Real-Time": "border-emerald-500/30 text-emerald-400 bg-emerald-500/10"
   };
 
   return (
-    <div
-      className="group relative rounded-2xl border border-white/[0.08] bg-[#0c0e17]/90 backdrop-blur-md p-6 sm:p-7 transition-all duration-300 hover:border-indigo-500/40 hover:shadow-2xl hover:shadow-indigo-950/40 flex flex-col justify-between"
+    <SpotlightCard
+      className="group p-6 sm:p-7 flex flex-col justify-between"
+      spotlightColor="rgba(6, 182, 212, 0.12)"
     >
       {/* Top Bar: Category & Year */}
       <div>
@@ -53,12 +54,12 @@ export function ProjectCard({ project, onOpenDetails }: ProjectCardProps) {
         <div className="mt-4">
           <h3
             onClick={() => onOpenDetails(project)}
-            className="text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-2"
+            className="text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-cyan-300 transition-colors cursor-pointer flex items-center gap-2"
           >
             <span>{project.title}</span>
-            <ArrowUpRight className="h-5 w-5 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all text-indigo-400" />
+            <ArrowUpRight className="h-5 w-5 opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all text-cyan-400" />
           </h3>
-          <p className="mt-1 text-xs sm:text-sm font-medium text-indigo-300/80 line-clamp-1 font-mono">
+          <p className="mt-1 text-xs sm:text-sm font-medium text-cyan-300/80 line-clamp-1 font-mono">
             {project.tagline}
           </p>
           <p className="mt-3 text-sm text-slate-300 leading-relaxed line-clamp-3">
@@ -118,7 +119,7 @@ export function ProjectCard({ project, onOpenDetails }: ProjectCardProps) {
       <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
         <button
           onClick={() => onOpenDetails(project)}
-          className="text-xs sm:text-sm font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="text-xs sm:text-sm font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <span>Architecture & Deep-Dive</span>
           <ArrowUpRight className="h-4 w-4" />
@@ -147,6 +148,6 @@ export function ProjectCard({ project, onOpenDetails }: ProjectCardProps) {
           </a>
         </div>
       </div>
-    </div>
+    </SpotlightCard>
   );
 }
