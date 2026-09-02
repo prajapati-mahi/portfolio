@@ -1,13 +1,12 @@
 "use client";
 
-import { GitHubIcon } from "@/components/ui/Icons";
-
 import React, { useState } from "react";
 import { projects, secondaryProjects } from "@/data/projects";
 import { Project, ProjectCategory } from "@/types";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ProjectModal } from "@/components/projects/ProjectModal";
 import { Sparkles, ArrowUpRight } from "lucide-react";
+import { GitHubIcon } from "@/components/ui/Icons";
 
 export function FeaturedProjects() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
@@ -27,8 +26,8 @@ export function FeaturedProjects() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-indigo-400" />
-              <span className="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-400">
+              <Sparkles className="h-4 w-4 text-cyan-400" />
+              <span className="text-xs font-mono font-semibold uppercase tracking-widest text-cyan-400">
                 Primary Engineering Showcase
               </span>
             </div>
@@ -50,7 +49,7 @@ export function FeaturedProjects() {
                   onClick={() => setActiveCategory(cat)}
                   className={`rounded-lg px-3.5 py-1.5 text-xs font-medium font-mono transition-all cursor-pointer ${
                     isActive
-                      ? "bg-indigo-600 text-white font-semibold shadow-md shadow-indigo-600/30"
+                      ? "bg-cyan-600 text-white font-semibold shadow-md shadow-cyan-600/30"
                       : "text-slate-400 hover:text-white hover:bg-white/5"
                   }`}
                 >
@@ -82,7 +81,7 @@ export function FeaturedProjects() {
               href="https://github.com/prajapati-mahi?tab=repositories"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono text-indigo-400 hover:underline flex items-center gap-1"
+              className="text-xs font-mono text-cyan-400 hover:underline flex items-center gap-1"
             >
               <span>Explore all on GitHub</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -93,11 +92,11 @@ export function FeaturedProjects() {
             {secondaryProjects.map((p) => (
               <div
                 key={p.id}
-                className="rounded-2xl border border-white/[0.08] bg-[#0c0e18]/60 p-6 backdrop-blur-md flex flex-col justify-between hover:border-white/20 transition-colors"
+                className="rounded-2xl border border-white/[0.08] bg-[#0c1017]/60 p-6 backdrop-blur-md flex flex-col justify-between hover:border-cyan-500/30 transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-semibold text-indigo-400">
+                    <span className="text-xs font-mono font-semibold text-cyan-400">
                       {p.badgeText}
                     </span>
                     <span className="text-xs font-mono text-slate-400">{p.year}</span>
@@ -121,7 +120,7 @@ export function FeaturedProjects() {
                     href={p.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-1.5 rounded-lg border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-colors"
+                    className="p-1.5 rounded-lg border border-white/10 bg-white/5 text-slate-300 hover:text-white hover:border-cyan-500/40 transition-colors"
                     title="View GitHub Repository"
                   >
                     <GitHubIcon className="h-4 w-4" />

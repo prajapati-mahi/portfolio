@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #090a10;
+  --background: #07090e;
   --foreground: #f1f5f9;
 }
 
@@ -18,16 +18,16 @@ html {
 }
 
 body {
-  background: #090a10;
+  background: #07090e;
   color: #f1f5f9;
   font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
-  selection-background-color: #4f46e5;
+  selection-background-color: #0891b2;
   selection-color: #ffffff;
 }
 
 ::selection {
-  background-color: rgba(99, 102, 241, 0.4);
+  background-color: rgba(6, 182, 212, 0.4);
   color: #ffffff;
 }
 
@@ -37,14 +37,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #07080d;
+  background: #05070b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e2238;
+  background: #15202e;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #31385c;
+  background: #0e7490;
 }

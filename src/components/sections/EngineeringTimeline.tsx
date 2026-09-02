@@ -2,7 +2,7 @@
 
 import React from "react";
 import { timelineMilestones } from "@/data/timeline";
-import { GitCommit, ArrowRight, CheckCircle2, Milestone } from "lucide-react";
+import { Milestone, CheckCircle2 } from "lucide-react";
 
 export function EngineeringTimeline() {
   return (
@@ -11,8 +11,8 @@ export function EngineeringTimeline() {
         {/* Section Header */}
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Milestone className="h-4 w-4 text-indigo-400" />
-            <span className="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-400">
+            <Milestone className="h-4 w-4 text-cyan-400" />
+            <span className="text-xs font-mono font-semibold uppercase tracking-widest text-cyan-400">
               Evolution & Milestones
             </span>
           </div>
@@ -25,23 +25,23 @@ export function EngineeringTimeline() {
         </div>
 
         {/* Timeline Flow */}
-        <div className="mt-12 relative border-l border-indigo-500/20 ml-4 sm:ml-8 space-y-10">
+        <div className="mt-12 relative border-l border-cyan-500/20 ml-4 sm:ml-8 space-y-10">
           {timelineMilestones.map((item, idx) => (
             <div key={idx} className="relative pl-6 sm:pl-10 group">
               {/* Timeline Marker Dot */}
-              <div className="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-indigo-500 bg-[#090b12] group-hover:bg-indigo-500 group-hover:scale-125 transition-all shadow-md shadow-indigo-500/50" />
+              <div className="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-cyan-500 bg-[#07090e] group-hover:bg-cyan-500 group-hover:scale-125 transition-all shadow-md shadow-cyan-500/50" />
 
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0c0e18]/80 backdrop-blur-md p-6 transition-all duration-300 hover:border-indigo-500/40 hover:bg-[#0f121e]">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0c1017]/80 backdrop-blur-md p-6 transition-all duration-300 hover:border-cyan-500/40 hover:bg-[#0f1420]">
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-mono font-bold text-indigo-300">
+                    <span className="rounded-md border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-xs font-mono font-bold text-cyan-300">
                       {item.year}
                     </span>
                     <span className="text-xs font-mono font-semibold text-slate-300">
                       {item.category}
                     </span>
                   </div>
-                  <span className="text-xs font-mono font-semibold text-indigo-400">
+                  <span className="text-xs font-mono font-semibold text-cyan-400">
                     {item.project}
                   </span>
                 </div>
@@ -64,7 +64,7 @@ export function EngineeringTimeline() {
                         key={lIdx}
                         className="rounded-lg border border-white/5 bg-black/30 p-2 text-xs text-slate-300 flex items-start gap-1.5"
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5 text-indigo-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-cyan-400 shrink-0 mt-0.5" />
                         <span>{learn}</span>
                       </div>
                     ))}

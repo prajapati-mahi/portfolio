@@ -8,12 +8,12 @@ export function TechConstellation() {
   const [selectedCategory, setSelectedCategory] = useState<string>("Core Languages");
 
   const iconMap: Record<string, React.ReactNode> = {
-    Code2: <Code2 className="h-5 w-5 text-indigo-400" />,
-    Layout: <Layout className="h-5 w-5 text-sky-400" />,
-    Server: <Server className="h-5 w-5 text-purple-400" />,
+    Code2: <Code2 className="h-5 w-5 text-cyan-400" />,
+    Layout: <Layout className="h-5 w-5 text-teal-400" />,
+    Server: <Server className="h-5 w-5 text-sky-400" />,
     Database: <Database className="h-5 w-5 text-emerald-400" />,
-    Brain: <Brain className="h-5 w-5 text-pink-400" />,
-    Cpu: <Cpu className="h-5 w-5 text-amber-400" />
+    Brain: <Brain className="h-5 w-5 text-cyan-300" />,
+    Cpu: <Cpu className="h-5 w-5 text-teal-300" />
   };
 
   const activeCategoryData = skillCategories.find((c) => c.title === selectedCategory) || skillCategories[0];
@@ -24,8 +24,8 @@ export function TechConstellation() {
         {/* Section Header */}
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Layers className="h-4 w-4 text-indigo-400" />
-            <span className="text-xs font-mono font-semibold uppercase tracking-widest text-indigo-400">
+            <Layers className="h-4 w-4 text-cyan-400" />
+            <span className="text-xs font-mono font-semibold uppercase tracking-widest text-cyan-400">
               Technical Stack & Domain Competencies
             </span>
           </div>
@@ -47,8 +47,8 @@ export function TechConstellation() {
                 onClick={() => setSelectedCategory(cat.title)}
                 className={`rounded-xl border p-3.5 text-left transition-all cursor-pointer flex flex-col justify-between gap-3 ${
                   isSelected
-                    ? "border-indigo-500 bg-indigo-600/20 text-white shadow-lg shadow-indigo-950/50"
-                    : "border-white/[0.08] bg-[#0c0e18]/80 text-slate-400 hover:border-white/20 hover:text-slate-200"
+                    ? "border-cyan-500 bg-cyan-600/20 text-white shadow-lg shadow-cyan-950/50"
+                    : "border-white/[0.08] bg-[#0c1017]/80 text-slate-400 hover:border-white/20 hover:text-slate-200"
                 }`}
               >
                 <div className="p-2 rounded-lg bg-white/5 w-fit border border-white/5">
@@ -68,7 +68,7 @@ export function TechConstellation() {
         </div>
 
         {/* Active Category Display Grid */}
-        <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0c0e18]/90 backdrop-blur-md p-6 sm:p-8 shadow-xl">
+        <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0c1017]/90 backdrop-blur-md p-6 sm:p-8 shadow-xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-white/[0.08]">
             <div>
               <h3 className="text-xl font-bold text-white flex items-center gap-2">
@@ -79,7 +79,7 @@ export function TechConstellation() {
                 {activeCategoryData.description}
               </p>
             </div>
-            <div className="text-xs font-mono text-indigo-400 bg-indigo-950/40 px-3 py-1.5 rounded-lg border border-indigo-500/20 w-fit">
+            <div className="text-xs font-mono text-cyan-300 bg-cyan-950/40 px-3 py-1.5 rounded-lg border border-cyan-500/20 w-fit">
               Production Tested
             </div>
           </div>
@@ -88,10 +88,10 @@ export function TechConstellation() {
             {activeCategoryData.skills.map((skill) => (
               <div
                 key={skill.name}
-                className="group rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-all hover:border-indigo-500/40 hover:bg-white/[0.04] flex items-center justify-between"
+                className="group rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-all hover:border-cyan-500/40 hover:bg-white/[0.04] flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="h-2 w-2 rounded-full bg-indigo-400 group-hover:scale-125 transition-transform" />
+                  <div className="h-2 w-2 rounded-full bg-cyan-400 group-hover:scale-125 transition-transform" />
                   <div>
                     <div className="text-sm font-bold text-white font-mono">
                       {skill.name}

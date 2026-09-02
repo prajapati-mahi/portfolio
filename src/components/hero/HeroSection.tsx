@@ -4,7 +4,7 @@ import React from "react";
 import { Button } from "@/components/ui/Button";
 import { HeroPortrait } from "./HeroPortrait";
 import { ArrowRight, Mail } from "lucide-react";
-import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from "@/components/ui/Icons";
+import { LinkedInIcon, LeetCodeIcon, GitHubIcon } from "@/components/ui/Icons";
 
 interface HeroSectionProps {
   onOpenResume: () => void;
@@ -17,20 +17,20 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
       className="relative min-h-screen pt-28 pb-16 sm:pt-36 sm:pb-24 flex items-center justify-center overflow-hidden"
     >
       {/* Background Engineering Grid & Glows */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f293d18_1px,transparent_1px),linear-gradient(to_bottom,#1f293d18_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_35%,#000_70%,transparent_100%)] pointer-events-none" />
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-indigo-600/15 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#0ea5e912_1px,transparent_1px),linear-gradient(to_bottom,#0ea5e912_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_35%,#000_70%,transparent_100%)] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-cyan-500/15 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Left Column: Headline, Positioning, CTAs */}
           <div className="lg:col-span-7 space-y-6 text-left">
             {/* Top Status Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1.5 backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1.5 backdrop-blur-md">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500" />
               </span>
-              <span className="text-xs font-mono font-medium text-indigo-200">
+              <span className="text-xs font-mono font-medium text-cyan-200">
                 Full-Stack Developer • AI/ML • Problem Solver
               </span>
             </div>
@@ -42,7 +42,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               </p>
               <h1 className="mt-2 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
                 Building intelligent products with{" "}
-                <span className="bg-gradient-to-r from-indigo-400 via-purple-300 to-sky-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-cyan-300 via-teal-200 to-sky-400 bg-clip-text text-transparent">
                   code, data & AI.
                 </span>
               </h1>
@@ -56,11 +56,11 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
             {/* Engineering Highlights Quick Row */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
               <div className="rounded-xl border border-white/5 bg-white/[0.02] p-3">
-                <div className="text-[11px] font-mono text-indigo-400 font-medium">01 • SYSTEMS</div>
+                <div className="text-[11px] font-mono text-cyan-400 font-medium">01 • SYSTEMS</div>
                 <div className="text-xs font-semibold text-white mt-0.5">Postgres • BullMQ • Redis</div>
               </div>
               <div className="rounded-xl border border-white/5 bg-white/[0.02] p-3">
-                <div className="text-[11px] font-mono text-purple-400 font-medium">02 • AI & NLP</div>
+                <div className="text-[11px] font-mono text-teal-400 font-medium">02 • AI & NLP</div>
                 <div className="text-xs font-semibold text-white mt-0.5">XGBoost • TreeSHAP • NLP</div>
               </div>
               <div className="rounded-xl border border-white/5 bg-white/[0.02] p-3 col-span-2 sm:col-span-1">
@@ -92,7 +92,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
                 }}
               >
                 <span>Let's Connect</span>
-                <Mail className="h-4 w-4 text-indigo-400" />
+                <Mail className="h-4 w-4 text-cyan-400" />
               </Button>
             </div>
 
@@ -106,7 +106,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
                   href="https://github.com/prajapati-mahi"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+                  className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white hover:border-cyan-500/40 hover:bg-cyan-950/30 transition-colors"
                   title="GitHub Profile"
                 >
                   <GitHubIcon className="h-4 w-4" />
@@ -115,23 +115,23 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
                   href="https://linkedin.com/in/mahi-Prajapati-35b05132b/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+                  className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white hover:border-cyan-500/40 hover:bg-cyan-950/30 transition-colors"
                   title="LinkedIn Profile"
                 >
-                  <LinkedInIcon className="h-4 w-4" />
+                  <LinkedInIcon className="h-4 w-4 text-cyan-400" />
                 </a>
                 <a
                   href="https://leetcode.com/u/mahi_prajapati02/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+                  className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white hover:border-amber-500/40 hover:bg-amber-950/30 transition-colors"
                   title="LeetCode Profile"
                 >
                   <LeetCodeIcon className="h-4 w-4 text-amber-400" />
                 </a>
                 <a
                   href="mailto:mahi.prajapati021005@gmail.com"
-                  className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
+                  className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white hover:border-cyan-500/40 hover:bg-cyan-950/30 transition-colors"
                   title="Email"
                 >
                   <Mail className="h-4 w-4" />

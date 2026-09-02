@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Mail, Copy, Check, Phone, Sparkles } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
+import { LinkedInIcon, GitHubIcon } from "@/components/ui/Icons";
 import { Button } from "@/components/ui/Button";
 import { Toast } from "@/components/ui/Toast";
 
@@ -25,12 +25,12 @@ export function ContactSection() {
   return (
     <section id="contact" className="py-24 border-t border-white/[0.06] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-indigo-500/20 bg-gradient-to-b from-[#0f1222] via-[#090b14] to-[#06070a] p-8 sm:p-14 shadow-2xl relative overflow-hidden text-center">
+        <div className="rounded-3xl border border-cyan-500/25 bg-gradient-to-b from-[#0c1420] via-[#090e18] to-[#05070d] p-8 sm:p-14 shadow-2xl relative overflow-hidden text-center">
           {/* Ambient Glows */}
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-indigo-500/15 blur-3xl rounded-full pointer-events-none" />
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-500/15 blur-3xl rounded-full pointer-events-none" />
 
           <div className="max-w-2xl mx-auto space-y-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3.5 py-1 text-xs font-mono font-semibold text-indigo-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-mono font-semibold text-cyan-300">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Let's Build Together</span>
             </div>
@@ -59,7 +59,7 @@ export function ContactSection() {
 
               <a
                 href={`mailto:${email}`}
-                className="w-full sm:w-auto rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-500 transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/30"
+                className="w-full sm:w-auto rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-cyan-500 transition-all flex items-center justify-center gap-2 shadow-lg shadow-cyan-600/30"
               >
                 <Mail className="h-4 w-4" />
                 <span>Email Me</span>
@@ -72,9 +72,9 @@ export function ContactSection() {
                 href="https://linkedin.com/in/mahi-Prajapati-35b05132b/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-all flex items-center gap-2"
+                className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10 hover:border-cyan-500/40 hover:text-white transition-all flex items-center gap-2"
               >
-                <LinkedInIcon className="h-4 w-4 text-sky-400" />
+                <LinkedInIcon className="h-4 w-4 text-cyan-400" />
                 <span>LinkedIn</span>
               </a>
 
@@ -82,7 +82,7 @@ export function ContactSection() {
                 href="https://github.com/prajapati-mahi"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10 hover:text-white transition-all flex items-center gap-2"
+                className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10 hover:border-cyan-500/40 hover:text-white transition-all flex items-center gap-2"
               >
                 <GitHubIcon className="h-4 w-4" />
                 <span>GitHub</span>
