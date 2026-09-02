@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Caveat } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,43 +12,44 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const caveat = Caveat({
+  variable: "--font-handwriting",
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+});
+
 export const viewport: Viewport = {
-  themeColor: "#090a10",
+  themeColor: "#0d0e12",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mahiprajapati.dev"),
-  title: "Mahi Prajapati | Full-Stack Developer & AI Enthusiast",
+  title: "Mahi Prajapati — Full-Stack Developer & AI Builder",
   description:
-    "Portfolio of Mahi Prajapati — Computer Science undergraduate focused on full-stack engineering, backend systems, AI/ML, and building products that solve real problems.",
+    "Portfolio of Mahi Prajapati — Computer Science undergraduate at VIT Bhopal focused on Full-Stack Engineering, Distributed Systems, AI/ML, and building real-world products.",
   authors: [{ name: "Mahi Prajapati", url: "https://github.com/prajapati-mahi" }],
   keywords: [
     "Mahi Prajapati",
     "Full-Stack Developer",
     "AI/ML Engineer",
     "Explainable AI",
-    "PostgreSQL",
-    "React",
-    "Next.js",
-    "Node.js",
-    "XGBoost",
-    "TreeSHAP",
-    "VIT Bhopal"
+    "VIT Bhopal",
+    "Software Engineer"
   ],
   openGraph: {
-    title: "Mahi Prajapati | Full-Stack Developer & AI Enthusiast",
+    title: "Mahi Prajapati — Full-Stack Developer & AI Builder",
     description:
-      "Computer Science undergraduate focused on full-stack engineering, backend systems, AI/ML, and building products that solve real problems.",
+      "Crafting high-impact web apps, distributed backends, and explainable AI pipelines.",
     url: "https://github.com/prajapati-mahi",
-    siteName: "Mahi Prajapati Portfolio",
+    siteName: "Mahi Prajapati",
     images: [
       {
-        url: "/images/portrait.jpg",
-        width: 800,
-        height: 1000,
-        alt: "Mahi Prajapati — Developer Portfolio"
+        url: "/images/portrait-cutout.png",
+        width: 600,
+        height: 780,
+        alt: "Mahi Prajapati"
       }
     ],
     locale: "en_US",
@@ -56,10 +57,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mahi Prajapati | Full-Stack Developer & AI Enthusiast",
-    description:
-      "Building intelligent products with code, data & AI. Full-Stack Developer & Problem Solver.",
-    images: ["/images/portrait.jpg"]
+    title: "Mahi Prajapati — Full-Stack Developer & AI Builder",
+    description: "Building intelligent products with code, data & AI.",
+    images: ["/images/portrait-cutout.png"]
   },
   robots: {
     index: true,
@@ -75,7 +75,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#090a10] text-[#f1f5f9] min-h-screen`}
+        className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} antialiased bg-[#0e0f14] text-[#f3f4f6] min-h-screen selection:bg-amber-400/30 selection:text-white`}
       >
         {children}
       </body>

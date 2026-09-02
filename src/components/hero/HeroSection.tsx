@@ -1,191 +1,166 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Button } from "@/components/ui/Button";
-import { HeroPortrait } from "./HeroPortrait";
-import { ArrowRight, Mail, Search, Sparkles, MapPin, Clock, Zap, Terminal } from "lucide-react";
-import { LinkedInIcon, LeetCodeIcon, GitHubIcon } from "@/components/ui/Icons";
+import React from "react";
+import Image from "next/image";
+import { ArrowDownRight, Mail, Sparkles, Trophy, MapPin, Award, ExternalLink } from "lucide-react";
+import { GitHubIcon, LinkedInIcon, LeetCodeIcon } from "@/components/ui/Icons";
 
 interface HeroSectionProps {
   onOpenResume: () => void;
-  onOpenCommandMenu: () => void;
 }
 
-export function HeroSection({ onOpenResume, onOpenCommandMenu }: HeroSectionProps) {
-  const [time, setTime] = useState<string>("");
-
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      setTime(
-        now.toLocaleTimeString("en-US", {
-          timeZone: "Asia/Kolkata",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: true
-        })
-      );
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 30000);
-    return () => clearInterval(interval);
-  }, []);
-
+export function HeroSection({ onOpenResume }: HeroSectionProps) {
   return (
-    <section
-      id="hero"
-      className="relative min-h-[92vh] pt-28 pb-16 sm:pt-36 sm:pb-24 flex items-center justify-center overflow-hidden"
-    >
-      {/* Background Engineering Grid & Glows */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#0ea5e910_1px,transparent_1px),linear-gradient(to_bottom,#0ea5e910_1px,transparent_1px)] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_35%,#000_70%,transparent_100%)] pointer-events-none" />
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-cyan-500/12 blur-[130px] rounded-full pointer-events-none" />
+    <section className="relative pt-24 sm:pt-32 pb-16 overflow-hidden">
+      {/* Ticker / Marquee Bar (Aanchal inspired marquee banner) */}
+      <div className="w-full overflow-hidden border-y border-white/[0.08] bg-white/[0.02] py-2.5 my-4">
+        <div className="animate-marquee whitespace-nowrap text-[12px] sm:text-[13px] font-mono tracking-widest uppercase text-neutral-400">
+          <span className="mx-4">Hey, I'm Mahi</span>
+          <span className="mx-4 text-white font-bold">FULL-STACK DEVELOPER</span>
+          <span className="mx-4 text-neutral-600">✦</span>
+          <span className="mx-4">AI & NLP ENTHUSIAST</span>
+          <span className="mx-4 text-neutral-600">✦</span>
+          <span className="mx-4 text-white font-bold">PROBLEM SOLVER</span>
+          <span className="mx-4 text-neutral-600">✦</span>
+          <span className="mx-4">VIT BHOPAL • 9.15 CGPA</span>
+          <span className="mx-4 text-neutral-600">✦</span>
+          <span className="mx-4">HEALTH-HACK '26 TOP 20</span>
+          <span className="mx-4 text-neutral-600">✦</span>
+          <span className="mx-4">Hey, I'm Mahi</span>
+          <span className="mx-4 text-white font-bold">FULL-STACK DEVELOPER</span>
+          <span className="mx-4 text-neutral-600">✦</span>
+          <span className="mx-4">AI & NLP ENTHUSIAST</span>
+          <span className="mx-4 text-neutral-600">✦</span>
+          <span className="mx-4 text-white font-bold">PROBLEM SOLVER</span>
+          <span className="mx-4 text-neutral-600">✦</span>
+          <span className="mx-4">VIT BHOPAL • 9.15 CGPA</span>
+          <span className="mx-4 text-neutral-600">✦</span>
+          <span className="mx-4">HEALTH-HACK '26 TOP 20</span>
+          <span className="mx-4 text-neutral-600">✦</span>
+        </div>
+      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Headline, Positioning, CTAs */}
-          <div className="lg:col-span-7 space-y-6 text-left">
-            {/* Top Live Status Bar */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-mono font-medium text-cyan-200 backdrop-blur-md">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500" />
-                </span>
-                <span>Full-Stack Developer • AI/ML</span>
-              </div>
-
-              {/* Live Location & Local Time Pill */}
-              <div className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] font-mono text-slate-400 backdrop-blur-md">
-                <MapPin className="h-3 w-3 text-cyan-400" />
-                <span>Bhopal, India</span>
-                {time && (
-                  <>
-                    <span className="text-slate-600">•</span>
-                    <Clock className="h-3 w-3 text-slate-400" />
-                    <span>{time} IST</span>
-                  </>
-                )}
-              </div>
-
-              {/* Command Palette Trigger Pill */}
-              <button
-                onClick={onOpenCommandMenu}
-                className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-mono text-slate-300 hover:border-cyan-500/40 hover:text-white transition-all cursor-pointer"
-              >
-                <Search className="h-3 w-3 text-cyan-400" />
-                <span>Search</span>
-                <kbd className="bg-white/10 px-1.5 py-0.5 rounded text-[9px] text-cyan-300">⌘K</kbd>
-              </button>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left Column: Bold Typography & Storytelling */}
+          <div className="lg:col-span-7 space-y-6">
+            {/* Personality Emoji Pills */}
+            <div className="flex items-center gap-2">
+              <span className="text-2xl hover:scale-125 transition-transform cursor-default" title="Chess & Logic">♟️</span>
+              <span className="text-2xl hover:scale-125 transition-transform cursor-default" title="Chai & Late Night Code">☕</span>
+              <span className="text-2xl hover:scale-125 transition-transform cursor-default" title="Cricket Champion">🏏</span>
+              <span className="text-2xl hover:scale-125 transition-transform cursor-default" title="Building Products">⚡</span>
             </div>
 
-            {/* Name & Main Headline */}
-            <div>
-              <p className="text-xs sm:text-sm font-mono tracking-widest text-slate-400 uppercase font-semibold">
-                MAHI PRAJAPATI
-              </p>
-              <h1 className="mt-2 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
-                Building intelligent products with{" "}
-                <span className="bg-gradient-to-r from-cyan-300 via-teal-200 to-sky-400 bg-clip-text text-transparent">
-                  code, data & AI.
-                </span>
-              </h1>
-            </div>
+            {/* Main Headline */}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12]">
+              I build full-stack products, distributed backends & applied AI.
+            </h1>
 
-            {/* Supporting Bio Paragraph */}
-            <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed font-normal">
-              Computer Science undergraduate focused on full-stack engineering, backend systems, AI/ML, and building products that solve real problems.
+            {/* Clean, Non-Stuffed Bio */}
+            <p className="text-base sm:text-lg text-neutral-300 leading-relaxed font-normal max-w-xl">
+              I'm <span className="text-white font-semibold">Mahi Prajapati</span>, a Computer Science undergraduate at VIT Bhopal (9.15 CGPA). I focus on taking complex engineering ideas from architecture to polished, reliable software that people love using.
             </p>
 
-            {/* Engineering Highlights Quick Row */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-              <div className="rounded-xl border border-white/[0.07] bg-[#0c1017]/80 p-3 hover:border-cyan-500/30 transition-colors">
-                <div className="text-[11px] font-mono text-cyan-400 font-medium">01 • SYSTEMS</div>
-                <div className="text-xs font-semibold text-white mt-0.5">Postgres • BullMQ • Redis</div>
-              </div>
-              <div className="rounded-xl border border-white/[0.07] bg-[#0c1017]/80 p-3 hover:border-teal-500/30 transition-colors">
-                <div className="text-[11px] font-mono text-teal-400 font-medium">02 • AI & NLP</div>
-                <div className="text-xs font-semibold text-white mt-0.5">XGBoost • TreeSHAP • NLP</div>
-              </div>
-              <div className="rounded-xl border border-white/[0.07] bg-[#0c1017]/80 p-3 col-span-2 sm:col-span-1 hover:border-emerald-500/30 transition-colors">
-                <div className="text-[11px] font-mono text-emerald-400 font-medium">03 • ACADEMICS</div>
-                <div className="text-xs font-semibold text-white mt-0.5">9.15 CGPA @ VIT Bhopal</div>
-              </div>
+            {/* Quick Links & CTAs */}
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <a
+                href="#work"
+                className="rounded-full bg-white text-black font-semibold text-sm px-6 py-3 hover:bg-neutral-200 transition-all flex items-center gap-2 shadow-md active:scale-95 cursor-pointer"
+              >
+                <span>View Featured Work</span>
+                <ArrowDownRight className="h-4 w-4" />
+              </a>
+
+              <a
+                href="#contact"
+                className="rounded-full bg-white/[0.06] hover:bg-white/10 text-white font-medium text-sm px-6 py-3 border border-white/10 transition-all flex items-center gap-2 active:scale-95"
+              >
+                <span>Let's Talk</span>
+                <Mail className="h-4 w-4 text-neutral-400" />
+              </a>
             </div>
 
-            {/* Primary Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-4">
-              <Button
-                variant="gradient"
-                size="lg"
-                onClick={() => {
-                  const el = document.getElementById("projects");
-                  el?.scrollIntoView({ behavior: "smooth" });
-                }}
+            {/* Social Links Row */}
+            <div className="pt-4 flex items-center gap-4 text-xs font-mono text-neutral-400">
+              <span className="text-neutral-500 uppercase">Find Me:</span>
+              <a
+                href="https://github.com/prajapati-mahi"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors flex items-center gap-1"
               >
-                <span>View My Work</span>
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-
-              <Button
-                variant="secondary"
-                size="lg"
-                onClick={() => {
-                  const el = document.getElementById("contact");
-                  el?.scrollIntoView({ behavior: "smooth" });
-                }}
+                <GitHubIcon className="h-3.5 w-3.5" />
+                <span>GitHub</span>
+              </a>
+              <span>•</span>
+              <a
+                href="https://linkedin.com/in/mahi-Prajapati-35b05132b/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors flex items-center gap-1"
               >
-                <span>Let's Connect</span>
-                <Mail className="h-4 w-4 text-cyan-400" />
-              </Button>
-            </div>
-
-            {/* Secondary Social Links & Source Truth Badge */}
-            <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-white/[0.08]">
-              <span className="text-xs font-mono text-slate-400 uppercase tracking-wider">
-                Direct Profiles:
-              </span>
-              <div className="flex items-center gap-2">
-                <a
-                  href="https://github.com/prajapati-mahi"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white hover:border-cyan-500/40 hover:bg-cyan-950/30 transition-colors"
-                  title="GitHub Profile"
-                >
-                  <GitHubIcon className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://linkedin.com/in/mahi-Prajapati-35b05132b/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white hover:border-cyan-500/40 hover:bg-cyan-950/30 transition-colors"
-                  title="LinkedIn Profile"
-                >
-                  <LinkedInIcon className="h-4 w-4 text-cyan-400" />
-                </a>
-                <a
-                  href="https://leetcode.com/u/mahi_prajapati02/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white hover:border-amber-500/40 hover:bg-amber-950/30 transition-colors"
-                  title="LeetCode Profile"
-                >
-                  <LeetCodeIcon className="h-4 w-4 text-amber-400" />
-                </a>
-                <a
-                  href="mailto:mahi.prajapati021005@gmail.com"
-                  className="rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:text-white hover:border-cyan-500/40 hover:bg-cyan-950/30 transition-colors"
-                  title="Email"
-                >
-                  <Mail className="h-4 w-4" />
-                </a>
-              </div>
+                <LinkedInIcon className="h-3.5 w-3.5 text-cyan-400" />
+                <span>LinkedIn</span>
+              </a>
+              <span>•</span>
+              <a
+                href="https://leetcode.com/u/mahi_prajapati02/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors flex items-center gap-1"
+              >
+                <LeetCodeIcon className="h-3.5 w-3.5 text-amber-400" />
+                <span>LeetCode</span>
+              </a>
             </div>
           </div>
 
-          {/* Right Column: Hero Portrait */}
-          <div className="lg:col-span-5 flex justify-center">
-            <HeroPortrait />
+          {/* Right Column: Polaroid / Sticker Portrait (Aanchal design aesthetic) */}
+          <div className="lg:col-span-5 flex justify-center relative">
+            <div className="relative w-full max-w-[340px] sm:max-w-[380px]">
+              {/* Main Photo Card (Polaroid style) */}
+              <div className="relative rounded-3xl bg-[#151720] border border-white/10 p-4 shadow-2xl transition-transform duration-300 hover:rotate-1">
+                {/* Photo Image Frame */}
+                <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-gradient-to-b from-[#1e2230] to-[#12141c] flex items-end justify-center">
+                  <Image
+                    src="/images/portrait-cutout.png"
+                    alt="Mahi Prajapati"
+                    fill
+                    priority
+                    className="object-contain object-bottom scale-95 hover:scale-100 transition-transform duration-500"
+                    sizes="(max-width: 768px) 100vw, 380px"
+                  />
+                </div>
+
+                {/* Polaroid Caption */}
+                <div className="pt-3.5 pb-1 flex items-center justify-between text-xs text-neutral-400">
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] text-neutral-300">
+                    <MapPin className="h-3 w-3 text-neutral-400" />
+                    <span>VIT Bhopal, India</span>
+                  </div>
+                  <span className="font-mono text-[11px] text-emerald-400 font-semibold">
+                    Open to Work
+                  </span>
+                </div>
+              </div>
+
+              {/* Handwriting Sticker 1: About Me */}
+              <div className="absolute -top-5 -left-4 sm:-left-6 rotate-[-10deg] rounded-lg bg-amber-100 text-neutral-900 px-3 py-1.5 shadow-lg border border-amber-200">
+                <span className="font-handwriting text-lg font-bold">about me ✌️</span>
+              </div>
+
+              {/* Handwriting Sticker 2: Recent Win */}
+              <div className="absolute -bottom-4 -left-4 sm:-left-6 rotate-[-6deg] rounded-lg bg-neutral-900 text-white px-3.5 py-1.5 shadow-xl border border-white/15 flex items-center gap-1.5">
+                <Trophy className="h-4 w-4 text-amber-400" />
+                <span className="font-handwriting text-base font-bold text-amber-300">Health-Hack '26 Top 20</span>
+              </div>
+
+              {/* Handwriting Sticker 3: Academics */}
+              <div className="absolute -top-3 -right-4 sm:-right-6 rotate-[8deg] rounded-lg bg-emerald-950/90 text-emerald-300 px-3 py-1.5 shadow-lg border border-emerald-500/30">
+                <span className="font-handwriting text-base font-bold">9.15 CGPA 🎓</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
