@@ -25,13 +25,13 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="border-t border-[var(--border-hairline)] py-20 sm:py-28 lg:py-32"
+      className="scroll-mt-24 border-t border-[var(--border-hairline)] py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="rounded-[24px] border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-7 sm:p-12 lg:p-14 backdrop-blur-xl"
         >

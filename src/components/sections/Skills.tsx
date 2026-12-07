@@ -8,7 +8,7 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="border-t border-[var(--border-hairline)] py-20 sm:py-28 lg:py-32"
+      className="scroll-mt-24 border-t border-[var(--border-hairline)] py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-12 sm:pb-16">
@@ -32,7 +32,7 @@ export function Skills() {
               key={group.id}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{
                 duration: 0.5,
                 delay: idx * 0.06,

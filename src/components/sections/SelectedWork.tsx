@@ -15,7 +15,7 @@ export function SelectedWork() {
   return (
     <section
       id="work"
-      className="border-t border-[var(--border-hairline)] py-20 sm:py-28 lg:py-32"
+      className="scroll-mt-24 border-t border-[var(--border-hairline)] py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
@@ -39,9 +39,9 @@ export function SelectedWork() {
           {projectsData.map((project, idx) => (
             <motion.article
               key={project.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: true, amount: 0.08 }}
               transition={{
                 duration: 0.55,
                 delay: idx % 2 === 1 ? 0.08 : 0,
