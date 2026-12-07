@@ -52,8 +52,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser after starti
 
 ## Project Structure & Content Editing
 
-- `src/data/site.ts` — Identity, HUD metadata, contact links (`YOUR_EMAIL`, `YOUR_LINKEDIN`, `/resume.pdf` placeholders marked `TODO`), and navigation
+- `src/data/site.ts` — Identity, HUD metadata, contact links, and navigation
 - `src/data/projects.ts` — Selected Work case studies (`Virtual Closet`, `Healthcare Appointment Manager`, `CreditIQ Explainable AI`, `SudokuVerse`, `ZeroTrace`, `Customer Churn & Revenue Forecasting`, `Bond Pricing Engine`)
 - `src/data/skills.ts` — Grouped technical capabilities
 - `src/data/achievements.ts` — Hackathon placements and certifications timeline
-- `public/mahi.jpg` — Hero portrait photo
+- `public/mahi.jpg` & `public/resume.pdf` — Hero portrait photo and downloadable resume PDF

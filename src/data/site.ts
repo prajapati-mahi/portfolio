@@ -49,12 +49,9 @@ export const siteConfig: SiteConfig = {
     headlineItalic: "Let's build together.",
     subtext:
       "Open to software engineering, full-stack, and data/ML placement opportunities. Reach out directly or inspect my code and resume below.",
-    // TODO: Replace YOUR_EMAIL with your real email address (e.g. mahi@example.com)
-    email: "YOUR_EMAIL",
-    // TODO: Replace YOUR_LINKEDIN with your full LinkedIn URL (e.g. https://linkedin.com/in/mahi-Prajapati-35b05132b/)
-    linkedin: "YOUR_LINKEDIN",
+    email: "mahi.prajapati021005@gmail.com",
+    linkedin: "https://linkedin.com/in/mahi-Prajapati-35b05132b/",
     github: "https://github.com/prajapati-mahi",
-    // TODO: Place your PDF at public/resume.pdf or update this path
     resumeUrl: "/resume.pdf",
   },
   nav: [
