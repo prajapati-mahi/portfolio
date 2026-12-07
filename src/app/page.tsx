@@ -1,12 +1,23 @@
-import { siteConfig } from "@/data/site";
+"use client";
+
+import React from "react";
+import { MotionConfig } from "framer-motion";
+import { AmbientField } from "@/components/layout/AmbientField";
+import { Navbar } from "@/components/layout/Navbar";
+import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen flex items-center justify-center p-8">
-      <div className="text-center space-y-2">
-        <h1 className="font-editorial text-5xl">{siteConfig.name}</h1>
-        <p className="text-sm text-[var(--text-muted)]">{siteConfig.roleLine}</p>
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen">
+        <AmbientField />
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+        </main>
       </div>
-    </main>
+    </MotionConfig>
   );
 }
