@@ -6,6 +6,7 @@ import { AmbientField } from "@/components/layout/AmbientField";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
+import { SelectedWork } from "@/components/sections/SelectedWork";
 
 export default function HomePage() {
   return (
@@ -16,6 +17,7 @@ export default function HomePage() {
         <main>
           <Hero />
           <About />
+          <SelectedWork />
         </main>
       </div>
     </MotionConfig>
