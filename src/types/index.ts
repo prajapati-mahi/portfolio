@@ -1,89 +1,94 @@
-export type ProjectCategory = "All" | "Full-Stack" | "AI / ML" | "Backend" | "Real-Time";
-
-export interface ProjectMetric {
+export interface NavItem {
   label: string;
-  value: string;
-  description?: string;
+  href: string;
 }
 
-export interface ProjectArchitectureStep {
-  title: string;
-  detail: string;
-}
-
-export interface Project {
-  id: string;
-  slug: string;
-  title: string;
-  tagline: string;
-  category: "Full-Stack" | "AI / ML" | "Backend" | "Real-Time";
-  categories: ("Full-Stack" | "AI / ML" | "Backend" | "Real-Time")[];
-  year: string;
-  summary: string;
-  description: string;
-  problem: string;
-  solution: string;
-  keyFeatures: string[];
-  technologies: string[];
-  engineeringDecisions: string[];
-  challenges: string[];
-  metrics?: ProjectMetric[];
-  architecture?: ProjectArchitectureStep[];
-  githubUrl: string;
-  liveUrl?: string;
-  featured: boolean;
-  colorAccent: string; // Tailwind color or hex
-  badgeText: string;
-  interactiveComponent?: string; // "credit-iq" | "zero-trace" | "sudoku" | "healthcare" | "closet"
-}
-
-export interface SkillCategory {
-  title: string;
-  description: string;
-  icon: string;
-  skills: {
-    name: string;
-    level?: string;
-    highlight?: boolean;
-    tag?: string;
-  }[];
-}
-
-export interface TimelineMilestone {
-  year: string;
-  phase: string;
-  project: string;
-  category: string;
-  description: string;
-  keyLearnings: string[];
-  tags: string[];
-}
-
-export interface Achievement {
-  title: string;
-  organization: string;
-  year: string;
-  category: "Hackathon" | "Sports" | "Academic";
-  detail: string;
-  metrics?: string;
-  highlight?: string;
-}
-
-export interface Certification {
-  title: string;
-  issuer: string;
-  year: string;
-  skillsCovered: string[];
-  link?: string;
-}
-
-export interface GitHubRepo {
+export interface SiteConfig {
   name: string;
-  description: string | null;
-  html_url: string;
-  language: string | null;
-  stargazers_count: number;
-  forks_count: number;
-  updated_at: string;
-  topics?: string[];
+  monogram: string;
+  roleLine: string;
+  educationLine: string;
+  currently: {
+    label: string;
+    value: string;
+  };
+  basedIn: {
+    label: string;
+    city: string;
+    timeZone: string;
+  };
+  availability: string;
+  photo: {
+    src: string;
+    alt: string;
+  };
+  hero: {
+    eyebrow: string;
+    headlineStart: string;
+    headlineItalic: string;
+    summary: string;
+    primaryCta: string;
+    secondaryCta: string;
+  };
+  about: {
+    eyebrow: string;
+    leadStart: string;
+    leadItalic: string;
+    paragraphs: string[];
+    highlights: Array<{
+      label: string;
+      value: string;
+    }>;
+  };
+  contact: {
+    eyebrow: string;
+    headlineStart: string;
+    headlineItalic: string;
+    subtext: string;
+    email: string;
+    linkedin: string;
+    github: string;
+    resumeUrl: string;
+  };
+  nav: NavItem[];
+}
+
+export interface ProjectVisualMeta {
+  palette: [string, string, string];
+  motif: "mesh" | "pulse" | "bars" | "grid" | "scan" | "curve" | "matrix";
+  metricCallout: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  index: string;
+  title: string;
+  category: string;
+  outcome: string;
+  summary: string;
+  problem: string;
+  whatIBuilt: string[];
+  stack: string[];
+  githubUrl: string;
+  sourceNote?: string;
+  visual: ProjectVisualMeta;
+}
+
+export interface SkillGroup {
+  id: string;
+  index: string;
+  title: string;
+  summary: string;
+  items: string[];
+}
+
+export interface AchievementItem {
+  id: string;
+  index: string;
+  period: string;
+  title: string;
+  organisation: string;
+  outcome: string;
+  detail: string;
+  tags: string[];
 }

@@ -1,70 +1,85 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Caveat } from "next/font/google";
+import localFont from "next/font/local";
+import { siteConfig } from "@/data/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const instrumentSerif = localFont({
+  src: [
+    {
+      path: "../fonts/instrument-serif-regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/instrument-serif-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
+  variable: "--font-serif",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const plusJakartaSans = localFont({
+  src: "../fonts/plus-jakarta-sans.woff2",
+  weight: "400 700",
+  style: "normal",
+  variable: "--font-sans",
+  display: "swap",
 });
 
-const caveat = Caveat({
-  variable: "--font-handwriting",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const jetbrainsMono = localFont({
+  src: "../fonts/jetbrains-mono.woff2",
+  weight: "400 500",
+  style: "normal",
+  variable: "--font-mono",
+  display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0d0e12",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#050507" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mahiprajapati.dev"),
-  title: "Mahi Prajapati — Full-Stack Developer & AI Builder",
-  description:
-    "Portfolio of Mahi Prajapati — Computer Science undergraduate at VIT Bhopal focused on Full-Stack Engineering, Distributed Systems, AI/ML, and building real-world products.",
-  authors: [{ name: "Mahi Prajapati", url: "https://github.com/prajapati-mahi" }],
+  metadataBase: new URL("https://prajapati-mahi.github.io"),
+  title: `${siteConfig.name} — ${siteConfig.roleLine}`,
+  description: siteConfig.hero.summary,
+  authors: [{ name: siteConfig.name, url: siteConfig.contact.github }],
   keywords: [
-    "Mahi Prajapati",
-    "Full-Stack Developer",
-    "AI/ML Engineer",
-    "Explainable AI",
+    "Mahi",
     "VIT Bhopal",
-    "Software Engineer"
+    "MERN Stack",
+    "Competitive Programming C++",
+    "Applied Machine Learning",
+    "LightGBM",
+    "Explainable AI",
+    "Software Engineer Portfolio",
   ],
   openGraph: {
-    title: "Mahi Prajapati — Full-Stack Developer & AI Builder",
-    description:
-      "Crafting high-impact web apps, distributed backends, and explainable AI pipelines.",
-    url: "https://github.com/prajapati-mahi",
-    siteName: "Mahi Prajapati",
+    title: `${siteConfig.name} — ${siteConfig.roleLine}`,
+    description: siteConfig.hero.summary,
+    type: "website",
+    locale: "en_US",
     images: [
       {
-        url: "/images/portrait-cutout.png",
-        width: 600,
-        height: 780,
-        alt: "Mahi Prajapati"
-      }
+        url: siteConfig.photo.src,
+        width: 800,
+        height: 960,
+        alt: siteConfig.photo.alt,
+      },
     ],
-    locale: "en_US",
-    type: "website"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mahi Prajapati — Full-Stack Developer & AI Builder",
-    description: "Building intelligent products with code, data & AI.",
-    images: ["/images/portrait-cutout.png"]
+    title: `${siteConfig.name} — ${siteConfig.roleLine}`,
+    description: siteConfig.hero.summary,
+    images: [siteConfig.photo.src],
   },
-  robots: {
-    index: true,
-    follow: true
-  }
 };
 
 export default function RootLayout({
@@ -73,12 +88,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable} antialiased bg-[#0e0f14] text-[#f3f4f6] min-h-screen selection:bg-amber-400/30 selection:text-white`}
-      >
-        {children}
-      </body>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="antialiased min-h-screen">{children}</body>
     </html>
   );
 }
