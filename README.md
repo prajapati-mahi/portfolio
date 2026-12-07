@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mahi — Personal Developer Portfolio
+
+Personal portfolio built with Next.js (App Router), TypeScript, Tailwind CSS, and Framer Motion, featuring an editorial dark/light theme (`prefers-color-scheme` + manual toggle), self-hosted `Instrument Serif`, `Plus Jakarta Sans`, and `JetBrains Mono` typography via `next/font/local`, and interactive case-study drawers.
+
+All portfolio copy, projects, skills, and achievements live in `src/data/*.ts`, so content updates require no component edits. Zero environment variables are needed to deploy on Vercel.
+
+---
+
+## Screenshots
+
+### Hero & Persistent HUD (Dark Mode)
+![Hero and persistent HUD in dark mode](docs/screenshots/hero-dark.png)
+
+### Selected Work Case Studies
+![Selected Work grid](docs/screenshots/selected-work-dark.png)
+
+### Frosted-Glass Case Study Drawer & Mobile View
+| Case Study Drawer | Mobile (`360px`) |
+|---|---|
+| ![Case study drawer](docs/screenshots/case-study-drawer.png) | ![Mobile responsive layout](docs/screenshots/mobile-360.png) |
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router), React 19, TypeScript
+- **Styling:** Tailwind CSS v4 (PostCSS) with CSS custom properties for dark & light themes
+- **Typography:** `Instrument Serif` (display & italic accents), `Plus Jakarta Sans` (UI/body), `JetBrains Mono` (metadata & stack tags) via `next/font/local`
+- **Motion & Icons:** Framer Motion (`<MotionConfig reducedMotion="user">`), Lucide React, `next/image`
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Run local development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build production bundle
+npm run build
+
+# Run ESLint
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser after starting `npm run dev`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure & Content Editing
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/data/site.ts` — Identity, HUD metadata, contact links (`YOUR_EMAIL`, `YOUR_LINKEDIN`, `/resume.pdf` placeholders marked `TODO`), and navigation
+- `src/data/projects.ts` — Selected Work case studies (`Virtual Closet`, `Healthcare Appointment Manager`, `CreditIQ Explainable AI`, `SudokuVerse`, `ZeroTrace`, `Customer Churn & Revenue Forecasting`, `Bond Pricing Engine`)
+- `src/data/skills.ts` — Grouped technical capabilities
+- `src/data/achievements.ts` — Hackathon placements and certifications timeline
+- `public/mahi.jpg` — Hero portrait photo
